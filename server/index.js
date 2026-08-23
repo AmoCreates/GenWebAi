@@ -28,6 +28,11 @@ app.use(cors({
     methods: ["GET", "POST", "PUT", "DELETE"]
 }))
 
+// Lightweight endpoint to keep Render instance awake
+app.get("/health", (req, res) => {
+  res.status(200).send("OK");
+});
+
 // API Routes
 app.use('/api/auth', authRouter);
 app.use('/api/user', userRouter);
